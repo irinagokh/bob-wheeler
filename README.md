@@ -5,9 +5,9 @@ what Claude is doing. It has five clear signals for work. The rest of the time i
 
 ![Bob Wheeler in its three colours: blue, pink and green](preview/three-looks.png)
 
-I'm Irina. I teach, and I don't write code. I designed this helper, chose how it moves, what each
-movement means and how it sounds. Claude wrote the code. This page explains what it does, how it
-works, and how you could build one.
+I'm Irina, and I teach. Bob is my own idea, and I directed the project: I designed the helper
+and chose how it moves, what each movement means and how it sounds. Claude helped me with the
+coding. This page explains what it does, how it works, and how you could build one.
 
 You can watch every scene in the gallery. It is in the `docs` folder: open `docs/index.html` in a browser.
 
@@ -190,7 +190,7 @@ where Chrome lives written into it, and that line needs changing on a Mac.
 
 I saw Joe Bentham's cube and wanted to make one. It showed me what was possible. Then I wanted
 something that was mine, and not just AI doing it. I can't draw, so I filmed myself acting out
-the movements, and recorded my own sounds. The helper's squat, its bicep kiss and its sounds
+the movements, and made my own sounds. The helper's squat, its bicep kiss and its sounds
 come from there.
 
 The cube solved no problem. I wanted, and I could, and I did.
@@ -209,8 +209,11 @@ Lump gave me the idea of a gallery. No code from his project is used here.
 The cube's program uses the [LovyanGFX](https://github.com/lovyan03/LovyanGFX) screen library,
 which is downloaded when you build.
 
-Built with Claude. I directed and chose, and Claude wrote the code.
+Built with Claude. The ideas and the direction are mine, and Claude helped with the coding.
 
 ## Licence
 
-Not chosen yet.
+Code: [MIT](LICENSE). Bob Wheeler itself (the character, its drawings, animations and sounds):
+[CC BY-NC 4.0](LICENSE-ART.md). Build one, change it, share it. Just don't sell Bob.
+
+This is the same arrangement Joe Bentham chose for Lump.
