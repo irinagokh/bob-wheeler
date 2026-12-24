@@ -1,0 +1,15 @@
+{
+  "sound": true,
+  "volume": 1.0,
+  "private_life": "quiet",
+  "tick_rounds": 3,
+  "knock_rounds": 2,
+  "big_after_minutes": 5,
+  "big_every": 4,
+  "forget_after_minutes": 8,
+  "colours": {
+    "blue": "3A49EC-EE2A6B-D4EE68",
+    "pink": "FF5FA2-D4EE68-7F92FF",
+    "green": "D4EE68-3A49EC-FF5FA2"
+  }
+}

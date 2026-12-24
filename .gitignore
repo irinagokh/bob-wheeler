@@ -1,0 +1,9 @@
+# Things that stay on your own computer and are never uploaded
+.DS_Store
+.pio/
+__pycache__/
+pictures/
+sim
+sounds/tracks/
+mac-helper/colours.json
+*.log

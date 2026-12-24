@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bob Wheeler gallery</title>
+<meta name="description" content="Bob Wheeler is a small helper on one wheel who lives in a glass cube and shows what Claude is doing. Watch every scene: the five work signals and its own life.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a lime band with Bob alive in the cube, then walls of moving black tiles on paper. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F4F5FE,#10143F);--ink:light-dark(#141A5B,#F4F5FE);--soft:light-dark(#474D80,#C3C7EE);
+ --card:light-dark(#fff,#1A2060);--line:light-dark(#C9CDF0,#39408A);--navy:#141A5B;--lime:#D4EE68;--blue:#3A49EC;--rasp:#D81D5B;
+ --display:Nunito,system-ui,sans-serif;--body:Karla,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(26px,3vw,38px)}h3{font-size:20px}
+p{margin:10px 0 0;max-width:62ch}
+.band{padding:clamp(28px,4.5vw,60px) max(4vw,16px)}.in{max-width:1240px;margin:0 auto}
+.alt{background:light-dark(#fff,#0B0E30)}
+.top{background:var(--lime);color:var(--navy)}
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cube{display:block;width:100%;aspect-ratio:1;background:#000;border-radius:18px}
+#hero{max-width:520px;margin:auto;cursor:pointer}
+.lead{font-size:20px}
+.note{margin-top:18px;padding:14px 18px;background:#fff;border-radius:14px;max-width:56ch;display:flex;gap:14px;align-items:center}
+.dots{display:flex;gap:6px;flex:none}.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--navy)}
+button{font:900 16px var(--display);cursor:pointer;color:var(--navy)}
+.pill{min-height:46px;padding:9px 18px;border:3px solid var(--navy);border-radius:99px;background:#fff}
+.pill:hover{background:var(--navy);color:#fff}
+:focus-visible{outline:4px solid var(--rasp);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+#now{font-weight:700;min-height:1.6em;margin-top:14px}
+.wall{display:grid;gap:18px;margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.wall.big{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.tile{display:flex;flex-direction:column;gap:0;padding:0;border:0;background:var(--card);border-radius:18px;overflow:hidden;text-align:left;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.tile .cube{border-radius:0}
+.tile:hover{outline:4px solid var(--blue);outline-offset:0}
+.cap{padding:14px 16px 16px;display:block}
+.cap b{display:block;font:900 19px/1.15 var(--display)}
+.cap span{display:block;margin-top:4px;font:400 16px/1.35 var(--body);color:var(--soft)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;vertical-align:1px}
+.looks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center}
+.looks img{display:block;max-width:100%;height:auto;border-radius:14px;background:#000}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none}
+.path li{background:var(--card);border-radius:14px;padding:18px}.path b{display:block;font:900 19px/1.15 var(--display);margin-bottom:6px}.path span{color:var(--soft);font-size:16px}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+dialog{width:min(94vw,640px);max-height:94vh;padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(8,10,40,.78)}
+dialog .cube{border-radius:0}
+.dcap{padding:18px 22px 22px}.dcap p{margin-top:6px;color:var(--soft)}
+@media(max-width:820px){.top .in,.looks{grid-template-columns:minmax(0,1fr)}#hero{max-width:420px}.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.path{grid-template-columns:minmax(0,1fr)}.wall,.wall.big{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cap{padding:10px 12px 12px}.cap b{font-size:16px}.cap span{font-size:14px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<header class="top band"><div class="in">
+ <svg id="hero" class="cube" viewBox="0 0 480 480" role="button" tabindex="0" aria-label="Bob Wheeler in the cube. Tap to change what Bob is doing"></svg>
+ <div>
+  <h1>Bob Wheeler</h1>
+  <p class="lead">Bob is a small helper on one wheel. Bob lives in a glass cube on my desk and shows me what Claude is doing. There are five signals for work. The rest of the time, Bob lives its own life.</p>
+  <p>This is Bob right now, with nothing to report. Tap the cube and Bob changes what it is doing, the same as on the real cube.</p>
+  <p id="now" aria-live="polite"></p>
+  <div class="row"><button class="pill" id="snd" type="button" aria-pressed="true">Sound is on</button></div>
+  <div class="note"><span class="dots" aria-hidden="true"><i style="background:#3A49EC"></i><i style="background:#FF5FA2"></i><i style="background:#D4EE68"></i></span><span>Bob has three looks, one for each project: blue, pink and green. <b>This gallery shows blue Bob.</b></span></div>
+ </div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+ <h2>The five signals</h2>
+ <p>Each one means one thing about the work. Pick one to watch it big, with its sound.</p>
+ <div class="wall big" id="signals"></div>
+ <h3 style="margin-top:36px">Two more ways to say finished</h3>
+ <p>The big finish comes when something big is done. The special move has to be unlocked: Claude decides when you have conquered something.</p>
+ <div class="wall big" id="extra"></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+ <h2>Its own life</h2>
+ <p>When there is nothing to report, Bob does not wait. It does the remarkable things you want to do but for some reason don't. There are fourteen, and Bob goes through all of them before repeating one.</p>
+ <div class="wall" id="life"></div>
+</div></section>
+
+<section class="band"><div class="in looks">
+ <div>
+  <h2>Three looks, one for each project</h2>
+  <p>The same Bob comes in blue, pink and green, so you can see which project it is talking about. The three strong colours trade places everywhere: the body, the arms and wheel, and the details.</p>
+  <p>You say it once at the beginning, in your own words: “this project is pink”. From then on, everything about that project shows in the pink look. Anything you never named stays blue.</p>
+  <p>Bob's own life is always blue, because private life is not work. This gallery shows only blue Bob.</p>
+ </div>
+ <img src="three-looks.png" width="1440" height="720" alt="Bob Wheeler drawn three times, in a blue, a pink and a green look, each with a clock, a flexed arm, a blaster and a balloon">
+</div></section>
+
+<section class="band alt"><div class="in">
+ <h2>How a signal reaches the cube</h2>
+ <ol class="path">
+  <li><b>1. Claude</b><span>Something happens in Claude Code on the Mac: a message, work starting, a question, a finish.</span></li>
+  <li><b>2. The Mac helper</b><span>A small program hears about it and picks one of the five signals.</span></li>
+  <li><b>3. The cable</b><span>One plain word travels to the cube, such as “done”, with the three colours.</span></li>
+  <li><b>4. The cube</b><span>Bob plays the scene and names it back, so the Mac plays the matching sound. The cube has no speaker.</span></li>
+ </ol>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Credits</h2>
+ <p>Made by Irina. I designed Bob, chose how it moves, what each movement means and how it sounds. Claude wrote the code.</p>
+ <p>This project stands on <a href="https://github.com/joebentham/desk-buddy">Lump, the desk buddy by Joe Bentham</a>. The cube's screen, sensor and memory setup follow his code. None of his drawings or sounds are used.</p>
+ <p>Thank you to <a href="https://github.com/csimpkins22/desk-buddy">Chris Simpkins</a>, whose version of Lump gave me the idea of a gallery. No code from his project is used here.</p>
+</div></section>
+</main>
+
+<dialog id="big" aria-labelledby="bt">
+ <svg id="stage" class="cube" viewBox="0 0 480 480" aria-hidden="true"></svg>
+ <div class="dcap"><h3 id="bt"></h3><p id="bm"></p>
+  <div class="row"><button class="pill" id="again" type="button">Play again</button><button class="pill" id="snd2" type="button" aria-pressed="true">Sound is on</button><button class="pill" id="close" type="button">Close</button></div>
+ </div>
+</dialog>
+
+<script src="helper-drawing.js"></script><script src="scenes.js"></script><script src="film.js"></script>
+<script>{
+const el=i=>document.getElementById(i), FPS=24, FADE=170;
+const PARTS=Object.fromEntries(SCENES.flatMap(s=>parts(s).map(q=>[q.name,{...q,s}])));
+const LABEL={asked:['You asked','I heard you'],working:['Working','I am on it'],'needs-you':['It needs you','I have a question for you'],done:['Done','Finished, come and look'],wrong:['Something went wrong','That did not work, starting again'],'big-done':['The big finish','Something big is finished'],special:['The special move','Unlocked: you conquered something'],rest:['Resting','Nothing to report']};
+const title=n=>(LABEL[n]||[PARTS[n].s.title])[0], means=n=>(LABEL[n]||[,''])[1];
+const SIGNALS=['asked','working','needs-you','done','wrong'], EXTRA=['big-done','special'], LIFE=SCENES.filter(s=>s.kind==='life').map(s=>s.name);
+const ROUNDS={working:3,'needs-you':2};               /* the clock ticks three rounds and the knock sounds twice, as on the cube */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const frame=(name,k,tag)=>PARTS[name].p[k]().replace(/cvc/g,'cvc'+tag);   /* each view gets its own name for the cave's light */
+
+/* ---- sound: one at a time ---- */
+let snd=true, au=null;
+const quiet=()=>{if(au){au.pause();au=null}};
+const play=n=>{quiet();if(!snd)return;au=new Audio('snd/'+n+'.mp3');au.play().catch(()=>{})};
+const sndText=()=>{for(const b of[el('snd'),el('snd2')]){b.textContent='Sound is '+(snd?'on':'off');b.setAttribute('aria-pressed',snd)}};
+el('snd').onclick=el('snd2').onclick=()=>{snd=!snd;if(!snd)quiet();sndText()};
+
+/* ---- the walls of tiles: every scene loops quietly, only while you can see it ---- */
+const tiles=[];
+function wall(id,names,numbered){el(id).innerHTML=names.map((n,i)=>`<button type="button" class="tile" data-s="${n}" aria-label="${title(n)}. ${means(n)?means(n)+'. ':''}Watch it big"><svg class="cube" viewBox="0 0 480 480" aria-hidden="true"></svg><span class="cap"><b>${numbered?`<span class="num">${i+1}</span>`:''}${title(n)}</b>${means(n)?`<span>${means(n)}</span>`:''}</span></button>`).join('');
+ el(id).querySelectorAll('.tile').forEach(b=>{const t={n:b.dataset.s,svg:b.querySelector('svg'),on:false,shown:-1,off:tiles.length*370};tiles.push(t);b.onclick=()=>open(t.n)})}
+wall('signals',SIGNALS,true);wall('extra',EXTRA);wall('life',LIFE);
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const t=tiles.find(x=>x.svg===e.target);t.on=e.isIntersecting}),{rootMargin:'120px'});
+tiles.forEach(t=>{seen.observe(t.svg);const p=PARTS[t.n].p;t.svg.innerHTML=frame(t.n,still?Math.floor(p.length*.45):0,'T')});
+
+/* ---- the cube at the top: Bob with nothing to report, living its own life. A tap changes the scene ---- */
+let bag=[], cur='rest', began=performance.now(), out=0, next=null, tapped=false, hshown=-1;
+const nextLife=()=>{if(!bag.length){bag=[...LIFE];for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()};
+function hstart(n,t,withSound){cur=n;began=t;out=0;hshown=-1;el('now').textContent=n==='rest'?'Resting, until the next idea comes.':'Now: '+title(n).toLowerCase()+'.';if(withSound&&!el('big').open)play(n)}
+function tap(){if(el('big').open)return;const t=performance.now();if(cur!=='rest'||out)return;next=nextLife();tapped=true;out=t}
+el('hero').onclick=tap;el('hero').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}};
+
+/* ---- watching one scene big ---- */
+let big=null;                                           /* {n, part, began, rounds, done} */
+function bstart(part,t,again){big.part=part;big.began=t;big.shown=-1;if(!part.endsWith('.in')&&part!=='rest'){big.rounds=again?big.rounds+1:1;if(big.rounds<=(ROUNDS[part]||1))play(part)}}
+function open(n){quiet();el('bt').textContent=title(n);el('bm').textContent=!means(n)?'From its own life.':'Means: '+means(n)+'.';big={n,rounds:0};bstart(PARTS[n+'.in']?n+'.in':n,performance.now());if(!el('big').open)el('big').showModal()}
+el('again').onclick=()=>big&&open(big.n);el('close').onclick=()=>el('big').close();
+el('big').addEventListener('close',()=>{quiet();big=null});
+el('big').addEventListener('click',e=>{if(e.target===el('big'))el('big').close()});
+
+function loop(t){
+ /* tiles, twelve pictures a second */
+ if(!still&&!el('big').open)for(const x of tiles){if(!x.on)continue;const p=PARTS[x.n].p,k=Math.floor((t+x.off)*12/1000)*2%p.length;if(k!==x.shown){x.svg.innerHTML=frame(x.n,k,'T');x.shown=k}}
+ /* the cube at the top */
+ if(!el('big').open){const P=PARTS[cur].p;let pos=Math.floor((t-began)*FPS/1000);
+  if(out&&t-out>=FADE){const n=next;next=null;hstart(n,t,tapped);tapped=false}
+  else if(pos>=P.length){if(cur==='rest'){if(still)hstart('rest',t);else hstart(nextLife(),t,false)}else hstart('rest',t)}
+  else{if(pos!==hshown){el('hero').innerHTML=frame(cur,pos,'H');hshown=pos}el('hero').style.filter=out?`brightness(${Math.max(0,1-(t-out)/FADE)})`:''}}
+ /* the big view */
+ if(big){const P=PARTS[big.part].p,pos=Math.floor((t-big.began)*FPS/1000);
+  if(pos>=P.length){if(big.part.endsWith('.in'))bstart(big.n,t);else if(PARTS[big.n].s.loop)bstart(big.n,t,true);else bstart('rest',t)}
+  else if(pos!==big.shown){el('stage').innerHTML=frame(big.part,pos,'D');big.shown=pos}}
+ requestAnimationFrame(loop)}
+sndText();hstart('rest',performance.now());el('hero').innerHTML=frame('rest',0,'H');requestAnimationFrame(loop);
+window.gallery={open,tap,state:()=>({cur,big:big&&big.part,tiles:tiles.length,on:tiles.filter(x=>x.on).length})};
+}</script></body></html>
