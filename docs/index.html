@@ -20,7 +20,12 @@ p{margin:10px 0 0;max-width:62ch}
 .top{background:var(--lime);color:var(--navy)}
 .top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
 .cube{display:block;width:100%;aspect-ratio:1;background:#000;border-radius:18px}
-#hero{max-width:520px;margin:auto;cursor:pointer}
+#hero{cursor:pointer}.herowrap{position:relative;width:100%;max-width:520px;margin:auto}
+.hint{position:absolute;pointer-events:none;background:#fff;color:var(--navy);font:900 15px/1 var(--display);border-radius:99px;padding:8px 13px;box-shadow:0 2px 0 rgba(8,10,40,.35)}
+.herowrap .hint{left:16px;top:16px;font-size:17px;padding:11px 18px;white-space:nowrap}
+.tile{position:relative}.tile .hint{left:10px;top:10px}
+/* the pictures are redrawn many times a second; a click must land on the frame around them, which stays */
+.cube *{pointer-events:none}.tile .cube{pointer-events:none}
 .lead{font-size:20px}
 .note{margin-top:18px;padding:14px 18px;background:#fff;border-radius:14px;max-width:56ch;display:flex;gap:14px;align-items:center}
 .dots{display:flex;gap:6px;flex:none}.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--navy)}
@@ -48,17 +53,18 @@ dialog{width:min(94vw,640px);max-height:94vh;padding:0;border:0;border-radius:22
 dialog::backdrop{background:rgba(8,10,40,.78)}
 dialog .cube{border-radius:0}
 .dcap{padding:18px 22px 22px}.dcap p{margin-top:6px;color:var(--soft)}
-@media(max-width:820px){.top .in,.looks{grid-template-columns:minmax(0,1fr)}#hero{max-width:420px}.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.path{grid-template-columns:minmax(0,1fr)}.wall,.wall.big{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cap{padding:10px 12px 12px}.cap b{font-size:16px}.cap span{font-size:14px}}
+@media(max-width:820px){.top .in,.looks{grid-template-columns:minmax(0,1fr)}.herowrap{max-width:420px}.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.path{grid-template-columns:minmax(0,1fr)}.wall,.wall.big{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cap{padding:10px 12px 12px}.cap b{font-size:16px}.cap span{font-size:14px}.tile .hint{font-size:12px;padding:6px 9px;left:6px;top:6px}.herowrap .hint{font-size:15px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
 <header class="top band"><div class="in">
- <svg id="hero" class="cube" viewBox="0 0 480 480" role="button" tabindex="0" aria-label="Bob Wheeler in the cube. Tap to change what Bob is doing"></svg>
+ <div class="herowrap"><svg id="hero" class="cube" viewBox="0 0 480 480" role="button" tabindex="0" aria-label="Bob Wheeler in the cube. Tap to change what Bob is doing and hear its sound"></svg><span class="hint" aria-hidden="true">&#9654; Tap Bob to hear it</span></div>
  <div>
   <h1>Bob Wheeler</h1>
   <p class="lead">Bob is a small helper on one wheel. Bob lives in a glass cube on my desk and shows me what Claude is doing. There are five signals for work. The rest of the time, Bob lives its own life.</p>
-  <p>This is Bob right now, with nothing to report. Tap the cube and Bob changes what it is doing, the same as on the real cube.</p>
+  <p>This is Bob right now, with nothing to report. <b>Tap the cube:</b> Bob changes what it is doing and you hear its sound, the same as on the real cube.</p>
+  <p>The page stays silent until you tap a picture. Every picture below plays its sound when you tap it.</p>
   <p id="now" aria-live="polite"></p>
   <div class="row"><button class="pill" id="snd" type="button" aria-pressed="true">Sound is on</button></div>
   <div class="note"><span class="dots" aria-hidden="true"><i style="background:#3A49EC"></i><i style="background:#FF5FA2"></i><i style="background:#D4EE68"></i></span><span>Bob has three looks, one for each project: blue, pink and green. <b>This gallery shows blue Bob.</b></span></div>
@@ -68,7 +74,7 @@ dialog .cube{border-radius:0}
 <main>
 <section class="band"><div class="in">
  <h2>The five signals</h2>
- <p>Each one means one thing about the work. Pick one to watch it big, with its sound.</p>
+ <p>Each one means one thing about the work. <b>Tap a picture to watch it big and hear its sound.</b></p>
  <div class="wall big" id="signals"></div>
  <h3 style="margin-top:36px">Two more ways to say finished</h3>
  <p>The big finish comes when something big is done. The special move has to be unlocked: Claude decides when you have conquered something.</p>
@@ -77,7 +83,7 @@ dialog .cube{border-radius:0}
 
 <section class="band alt"><div class="in">
  <h2>Its own life</h2>
- <p>When there is nothing to report, Bob does not wait. It does the remarkable things you want to do but for some reason don't. There are fourteen, and Bob goes through all of them before repeating one.</p>
+ <p>When there is nothing to report, Bob does not wait. It does the remarkable things you want to do but for some reason don't. There are fourteen, and Bob goes through all of them before repeating one. <b>Tap a picture to watch it big and hear its sound.</b></p>
  <div class="wall" id="life"></div>
 </div></section>
 
@@ -136,7 +142,7 @@ el('snd').onclick=el('snd2').onclick=()=>{snd=!snd;if(!snd)quiet();sndText()};
 
 /* ---- the walls of tiles: every scene loops quietly, only while you can see it ---- */
 const tiles=[];
-function wall(id,names,numbered){el(id).innerHTML=names.map((n,i)=>`<button type="button" class="tile" data-s="${n}" aria-label="${title(n)}. ${means(n)?means(n)+'. ':''}Watch it big"><svg class="cube" viewBox="0 0 480 480" aria-hidden="true"></svg><span class="cap"><b>${numbered?`<span class="num">${i+1}</span>`:''}${title(n)}</b>${means(n)?`<span>${means(n)}</span>`:''}</span></button>`).join('');
+function wall(id,names,numbered){el(id).innerHTML=names.map((n,i)=>`<button type="button" class="tile" data-s="${n}" aria-label="${title(n)}. ${means(n)?means(n)+'. ':''}Watch it big with sound"><svg class="cube" viewBox="0 0 480 480" aria-hidden="true"></svg><span class="hint" aria-hidden="true">&#9654; Tap for sound</span><span class="cap"><b>${numbered?`<span class="num">${i+1}</span>`:''}${title(n)}</b>${means(n)?`<span>${means(n)}</span>`:''}</span></button>`).join('');
  el(id).querySelectorAll('.tile').forEach(b=>{const t={n:b.dataset.s,svg:b.querySelector('svg'),on:false,shown:-1,off:tiles.length*370};tiles.push(t);b.onclick=()=>open(t.n)})}
 wall('signals',SIGNALS,true);wall('extra',EXTRA);wall('life',LIFE);
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const t=tiles.find(x=>x.svg===e.target);t.on=e.isIntersecting}),{rootMargin:'120px'});
@@ -146,7 +152,7 @@ tiles.forEach(t=>{seen.observe(t.svg);const p=PARTS[t.n].p;t.svg.innerHTML=frame
 let bag=[], cur='rest', began=performance.now(), out=0, next=null, tapped=false, hshown=-1;
 const nextLife=()=>{if(!bag.length){bag=[...LIFE];for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()};
 function hstart(n,t,withSound){cur=n;began=t;out=0;hshown=-1;el('now').textContent=n==='rest'?'Resting, until the next idea comes.':'Now: '+title(n).toLowerCase()+'.';if(withSound&&!el('big').open)play(n)}
-function tap(){if(el('big').open)return;const t=performance.now();if(cur!=='rest'||out)return;next=nextLife();tapped=true;out=t}
+function tap(){if(el('big').open||out)return;next=nextLife();tapped=true;out=performance.now()}
 el('hero').onclick=tap;el('hero').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}};
 
 /* ---- watching one scene big ---- */
@@ -163,8 +169,8 @@ function loop(t){
  /* the cube at the top */
  if(!el('big').open){const P=PARTS[cur].p;let pos=Math.floor((t-began)*FPS/1000);
   if(out&&t-out>=FADE){const n=next;next=null;hstart(n,t,tapped);tapped=false}
-  else if(pos>=P.length){if(cur==='rest'){if(still)hstart('rest',t);else hstart(nextLife(),t,false)}else hstart('rest',t)}
-  else{if(pos!==hshown){el('hero').innerHTML=frame(cur,pos,'H');hshown=pos}el('hero').style.filter=out?`brightness(${Math.max(0,1-(t-out)/FADE)})`:''}}
+  else if(pos>=P.length&&!out){if(cur==='rest'){if(still)hstart('rest',t);else hstart(nextLife(),t,false)}else hstart('rest',t)}
+  else{pos=Math.min(pos,P.length-1);if(pos!==hshown){el('hero').innerHTML=frame(cur,pos,'H');hshown=pos}el('hero').style.filter=out?`brightness(${Math.max(0,1-(t-out)/FADE)})`:''}}
  /* the big view */
  if(big){const P=PARTS[big.part].p,pos=Math.floor((t-big.began)*FPS/1000);
   if(pos>=P.length){if(big.part.endsWith('.in'))bstart(big.n,t);else if(PARTS[big.n].s.loop)bstart(big.n,t,true);else bstart('rest',t)}

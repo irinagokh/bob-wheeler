@@ -3,9 +3,21 @@
 Bob Wheeler is a small helper on one wheel. It lives in a glass cube on my desk and shows me
 what Claude is doing. It has five clear signals for work. The rest of the time it lives its own life.
 
-**[Watch Bob in the gallery](https://irinagokh.github.io/bob-wheeler/)**: every scene moves, and the sound plays when you click one.
+Three of its five signals for work:
 
-![Bob Wheeler in its three colours: blue, pink and green](preview/three-looks.png)
+| Working | It needs you | Done |
+|:---:|:---:|:---:|
+| ![Bob swings under a ticking clock](preview/working.gif) | ![Bob comes close and knocks on the glass](preview/needs-you.gif) | ![Bob flexes its arm and kisses its bicep](preview/done.gif) |
+| "I am on it" | "I have a question for you" | "Finished, come and look" |
+
+And when there is no work, Bob lives its own life:
+
+| Snorkelling | Being an action hero | The deep cave |
+|:---:|:---:|:---:|
+| ![Bob snorkelling among fish](preview/snorkel.gif) | ![Bob ties on a headband and fires a toy blaster](preview/hero.gif) | ![Bob lights up a dark cave full of eyes](preview/cave.gif) |
+
+**[Watch every scene in the gallery, with sound](https://irinagokh.github.io/bob-wheeler/)**.
+The pictures on this page move but are silent. In the gallery, tap a picture to hear it.
 
 I'm Irina, and I teach. Bob is my own idea, and I directed the project: I designed the helper
 and chose how it moves, what each movement means and how it sounds. Claude helped me with the
@@ -49,6 +61,8 @@ another with sound.
 
 The same helper comes in three looks, so I can see which project it is talking about. The three
 strong colours trade places everywhere: body, arms and wheel, and details.
+
+![Bob Wheeler in its three colours: blue, pink and green](preview/three-looks.png)
 
 | Project | Body | Arms and wheel | Details |
 |---|---|---|---|
@@ -154,6 +168,7 @@ helper keeps only the colour you chose for a project or thread, in a small file 
 | `helper.bin` | The finished picture book for the cube: 22 scenes, 3,982 pictures, 24 a second. |
 | `firmware/` | The cube's own program. `player.h` decides what plays next, `main.cpp` runs the screen, the tap and the cable. |
 | `mac-helper/` | The program on the Mac, its settings, and the files you double-click. |
+| `preview/` | The moving pictures and the three-colour drawing shown on this page. |
 | `docs/` | The gallery: one page that draws every scene, live, in the blue look, with its sound. |
 | `claude-hooks-example.json` | The setting that lets Claude Code tell the helper what it is doing. |
 
