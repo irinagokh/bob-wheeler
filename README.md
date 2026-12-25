@@ -3,13 +3,15 @@
 Bob Wheeler is a small helper on one wheel. It lives in a glass cube on my desk and shows me
 what Claude is doing. It has five clear signals for work. The rest of the time it lives its own life.
 
+**[Watch Bob in the gallery](https://irinagokh.github.io/bob-wheeler/)**: every scene moves, and the sound plays when you click one.
+
 ![Bob Wheeler in its three colours: blue, pink and green](preview/three-looks.png)
 
 I'm Irina, and I teach. Bob is my own idea, and I directed the project: I designed the helper
 and chose how it moves, what each movement means and how it sounds. Claude helped me with the
 coding. This page explains what it does, how it works, and how you could build one.
 
-You can watch every scene in the gallery. It is in the `docs` folder: open `docs/index.html` in a browser.
+The gallery's own files are in the `docs` folder, so it also opens on your own computer: open `docs/index.html` in a browser.
 
 ## What it shows
 
